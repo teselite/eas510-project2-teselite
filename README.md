@@ -5,7 +5,7 @@ EAS 510: The Basics of AI — Fall 2026 (Project 2)
 Final Report: [report.md](report.md)
 
 ## About This Project
-This project looks at whether basic video metadata and early engagement rates can predict if a YouTube video gets heavily amplified by the algorithm. Using the Kaggle US YouTube Trending Video Statistics dataset (`datasnaek/youtube-new`), I labeled the top 20% of videos by peak views as **Amplified (1)** and the rest as **Standard (0)**. To avoid data leakage, I removed raw view, like, dislike, and comment counts from the inputs and compared a balanced Logistic Regression baseline against a Metadata-Only Logistic Regression, Random Forest, Gradient Boosting, and a 5-fold cross-validation-tuned Random Forest.
+This project looks at whether basic video metadata and early engagement rates can predict if a YouTube video gets heavily pushed by the algorithm. Using the Kaggle US YouTube Trending Video Statistics dataset (`datasnaek/youtube-new`), I labeled the top 20% of videos by peak views as **Amplified (1)** and the rest as **Standard (0)**. To avoid data leakage, I removed raw view, like, dislike, and comment counts from the inputs and compared a balanced Logistic Regression baseline against a Metadata-Only Logistic Regression, Random Forest, Gradient Boosting, and a 5 fold cross validation-tuned Random Forest.
 
 ## Final Results Summary
 
@@ -26,9 +26,9 @@ Full-run outputs are saved in [results/full/model_comparison.csv](results/full/m
 - Sample outputs are saved in [results/sample/model_comparison.csv](results/sample/model_comparison.csv), [results/sample/metrics_summary.json](results/sample/metrics_summary.json), and `results/sample/`.
 
 ## Environment
-- **OS:** macOS (CPU only)
+- **OS:** macOS 
 - **Python:** Python 3.11.5
-- **Packages:** Pinned in `requirements.txt` (`numpy`, `pandas`, `scikit-learn`, `matplotlib`). No extra system packages, API keys, or GPU are needed.
+- **Packages:** Pinned in `requirements.txt` (`numpy`, `pandas`, `scikit-learn`, `matplotlib`). 
 
 ## How to Run
 
@@ -60,4 +60,4 @@ python main.py --full
 ## Data & Compute Info
 - **Source:** Kaggle *Trending YouTube Video Statistics* (`datasnaek/youtube-new`, CC0 Public Domain), downloaded November 23, 2026.
 - **Sample creation:** `data/sample/youtube_sample.csv` (2,531 raw rows / 1,974 unique videos) was created with a fixed-seed random sample (`random_state=42`) from `USvideos.csv` so the code runs offline without downloading the full 60 MB file.
-- **Runtime & resources:** Sample run takes ~21 seconds on CPU (< 300 MB RAM). Full run takes ~38 seconds on CPU (< 600 MB RAM). No GPU or paid services are used.
+- **Runtime & resources:** Sample run takes ~21 seconds on CPU (< 300 MB RAM). Full run takes ~38 seconds on CPU (< 600 MB RAM).
