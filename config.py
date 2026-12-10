@@ -3,7 +3,7 @@ from pathlib import Path
 RANDOM_SEED = 42
 TEST_SIZE = 0.20
 CV_FOLDS = 5
-AMPLIFIED_QUANTILE = 0.80  # Top 20% of peak views (computed strictly on train split)
+AMPLIFIED_QUANTILE = 0.80
 
 SAMPLE_DATA_PATH = Path("data/sample/youtube_sample.csv")
 FULL_DATA_PATH = Path("data/raw/USvideos.csv")
