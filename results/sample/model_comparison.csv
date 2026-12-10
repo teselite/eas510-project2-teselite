@@ -1,0 +1,6 @@
+model,cv_f1,cv_roc_auc,threshold,precision,recall,f1_score,roc_auc,pr_auc
+LogReg (Baseline),0.4072,0.698,0.5,0.2919,0.5949,0.3917,0.639,0.3173
+LogReg (Metadata Only),0.4137,0.6993,0.5,0.3,0.6076,0.4017,0.6519,0.3086
+Random Forest,0.3427,0.7117,0.5,0.4286,0.3038,0.3556,0.6682,0.3993
+Gradient Boosting,0.2475,0.6922,0.5,0.3929,0.1392,0.2056,0.6512,0.3363
+Random Forest (Tuned),0.4432,0.7117,0.38,0.3,0.5696,0.393,0.6682,0.3993

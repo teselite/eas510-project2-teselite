@@ -1,0 +1,14 @@
+feature,importance_mean,importance_std
+category_id,0.10098,0.01189
+publish_dayofweek,0.02445,0.01184
+like_rate,0.01968,0.00376
+comment_rate,0.01899,0.00988
+desc_len,0.01274,0.00478
+like_to_dislike,0.01142,0.00733
+title_len,0.00753,0.00332
+publish_hour,0.00667,0.00677
+title_caps_ratio,0.00288,0.00965
+tag_count,0.00076,0.0098
+comments_disabled,0.00018,7e-05
+ratings_disabled,0.0,0.0
+dislike_rate,-0.00305,0.00716
