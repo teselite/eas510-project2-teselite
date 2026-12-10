@@ -1,0 +1,201 @@
+{
+  "mode": "full",
+  "dataset": "data/raw/USvideos.csv",
+  "raw_rows": 40949,
+  "cleaned_unique_videos": 6351,
+  "train_size": 5080,
+  "test_size": 1271,
+  "train_amplified_threshold_views": 1888753.6,
+  "train_positive_rate": 0.2,
+  "test_positive_rate": 0.1998,
+  "best_model_by_cv_auc": "Random Forest",
+  "cv_tuned_threshold": 0.45,
+  "runtime_seconds": 37.82,
+  "models": [
+    {
+      "model": "LogReg (Baseline)",
+      "cv_f1": 0.4218,
+      "cv_roc_auc": 0.7002,
+      "threshold": 0.5,
+      "precision": 0.302,
+      "recall": 0.6693,
+      "f1_score": 0.4162,
+      "roc_auc": 0.7044,
+      "pr_auc": 0.375,
+      "confusion_matrix": [
+        [
+          624,
+          393
+        ],
+        [
+          84,
+          170
+        ]
+      ]
+    },
+    {
+      "model": "LogReg (Metadata Only)",
+      "cv_f1": 0.4188,
+      "cv_roc_auc": 0.6994,
+      "threshold": 0.5,
+      "precision": 0.302,
+      "recall": 0.6693,
+      "f1_score": 0.4162,
+      "roc_auc": 0.6995,
+      "pr_auc": 0.3643,
+      "confusion_matrix": [
+        [
+          624,
+          393
+        ],
+        [
+          84,
+          170
+        ]
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "cv_f1": 0.444,
+      "cv_roc_auc": 0.7384,
+      "threshold": 0.5,
+      "precision": 0.3965,
+      "recall": 0.4449,
+      "f1_score": 0.4193,
+      "roc_auc": 0.732,
+      "pr_auc": 0.4187,
+      "confusion_matrix": [
+        [
+          845,
+          172
+        ],
+        [
+          141,
+          113
+        ]
+      ]
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_f1": 0.1667,
+      "cv_roc_auc": 0.7237,
+      "threshold": 0.5,
+      "precision": 0.549,
+      "recall": 0.1102,
+      "f1_score": 0.1836,
+      "roc_auc": 0.7166,
+      "pr_auc": 0.3938,
+      "confusion_matrix": [
+        [
+          994,
+          23
+        ],
+        [
+          226,
+          28
+        ]
+      ]
+    },
+    {
+      "model": "Random Forest (Tuned)",
+      "cv_f1": 0.4506,
+      "cv_roc_auc": 0.7384,
+      "threshold": 0.45,
+      "precision": 0.3404,
+      "recall": 0.6299,
+      "f1_score": 0.442,
+      "roc_auc": 0.732,
+      "pr_auc": 0.4187,
+      "confusion_matrix": [
+        [
+          707,
+          310
+        ],
+        [
+          94,
+          160
+        ]
+      ]
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "category_id",
+      "importance_mean": 0.12825,
+      "importance_std": 0.01091
+    },
+    {
+      "feature": "like_rate",
+      "importance_mean": 0.01759,
+      "importance_std": 0.00554
+    },
+    {
+      "feature": "dislike_rate",
+      "importance_mean": 0.01613,
+      "importance_std": 0.0038
+    },
+    {
+      "feature": "tag_count",
+      "importance_mean": 0.01426,
+      "importance_std": 0.00217
+    },
+    {
+      "feature": "comment_rate",
+      "importance_mean": 0.01343,
+      "importance_std": 0.00581
+    },
+    {
+      "feature": "desc_len",
+      "importance_mean": 0.01247,
+      "importance_std": 0.00226
+    },
+    {
+      "feature": "publish_hour",
+      "importance_mean": 0.00908,
+      "importance_std": 0.00217
+    },
+    {
+      "feature": "title_len",
+      "importance_mean": 0.00794,
+      "importance_std": 0.00204
+    }
+  ],
+  "error_analysis": {
+    "true_positives": {
+      "count": 160,
+      "median_peak_views": 5061680.5,
+      "mean_like_rate": 0.05626,
+      "mean_comment_rate": 0.00558,
+      "mean_dislike_rate": 0.00138,
+      "mean_tag_count": 19.9,
+      "mean_title_len": 43.91
+    },
+    "false_positives": {
+      "count": 310,
+      "median_peak_views": 564050.5,
+      "mean_like_rate": 0.04505,
+      "mean_comment_rate": 0.00432,
+      "mean_dislike_rate": 0.00133,
+      "mean_tag_count": 22.96,
+      "mean_title_len": 47.28
+    },
+    "false_negatives": {
+      "count": 94,
+      "median_peak_views": 3584717.5,
+      "mean_like_rate": 0.03631,
+      "mean_comment_rate": 0.00475,
+      "mean_dislike_rate": 0.00166,
+      "mean_tag_count": 17.74,
+      "mean_title_len": 46.46
+    },
+    "true_negatives": {
+      "count": 707,
+      "median_peak_views": 281340.0,
+      "mean_like_rate": 0.03259,
+      "mean_comment_rate": 0.00541,
+      "mean_dislike_rate": 0.00184,
+      "mean_tag_count": 19.15,
+      "mean_title_len": 52.37
+    }
+  }
+}
