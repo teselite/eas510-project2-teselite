@@ -199,6 +199,6 @@ Across 6,351 different YouTube trending videos evaluated, non linear tree models
 ## 10. AI Assistance
 
 
-* **AI Tool Used:** Google Gemini.
+* **AI Tool Used:** Google Gemini
 * **How it was used:** I used Gemini to help set up the folder layout, debug the pipeline (`main.py`, `config.py`, `src/pipeline.py`) and matplotlib plotting code, check for data leakage issues, and help organize `README.md` and `report.md`.
 * **How I checked the work:** I chose the topic and dataset, downloaded `USvideos.csv` from Kaggle, built the sample file, ran `python3 main.py` and `python3 main.py --full` myself on my MacBook, and checked that every number, table, and image path in `report.md` matched my actual Terminal outputs and saved files in `results/sample/` and `results/full/`.
