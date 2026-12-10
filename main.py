@@ -1,6 +1,6 @@
 import argparse
 import config
-from src.pipeline import run_baseline
+from src.pipeline import run_experiments
 
 
 def main():
@@ -13,9 +13,9 @@ def main():
     args = parser.parse_args()
 
     if args.full:
-        run_baseline(config.FULL_DATA_PATH, config.FULL_RESULTS_DIR, mode="full")
+        run_experiments(config.FULL_DATA_PATH, config.FULL_RESULTS_DIR, mode="full")
     else:
-        run_baseline(config.SAMPLE_DATA_PATH, config.SAMPLE_RESULTS_DIR, mode="sample")
+        run_experiments(config.SAMPLE_DATA_PATH, config.SAMPLE_RESULTS_DIR, mode="sample")
 
 
 if __name__ == "__main__":
