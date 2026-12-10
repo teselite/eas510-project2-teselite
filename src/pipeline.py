@@ -57,7 +57,7 @@ def load_and_clean(data_path: Path) -> tuple[pd.DataFrame, dict]:
     )
     df = df[df["views"] > 0].copy()
 
-    # Capture peak views across trending appearances, then keep earliest snapshot per video_id
+   
     peak_views = df.groupby("video_id")["views"].max().rename("peak_views")
     df = df.sort_values("trending_date").drop_duplicates(subset=["video_id"], keep="first")
     df = df.merge(peak_views, on="video_id", how="left")
@@ -142,7 +142,7 @@ def save_plots(
     best_cm: list,
     feat_imp_df: pd.DataFrame,
 ) -> None:
-    # 1. Model Comparison Bar Chart
+    
     fig, ax = plt.subplots(figsize=(9, 5))
     metrics_to_plot = ["precision", "recall", "f1_score", "roc_auc"]
     labels = ["Precision", "Recall", "F1 Score", "ROC AUC"]
@@ -164,7 +164,7 @@ def save_plots(
     plt.savefig(results_dir / "model_comparison.png", dpi=180, bbox_inches="tight")
     plt.close()
 
-    # 2. ROC and Precision-Recall Curves
+    
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
     for name, (fpr, tpr, auc_val) in roc_data.items():
         axes[0].plot(fpr, tpr, lw=1.8, label=f"{name} (AUC={auc_val:.3f})")
@@ -189,7 +189,7 @@ def save_plots(
     plt.savefig(results_dir / "roc_pr_curves.png", dpi=180, bbox_inches="tight")
     plt.close()
 
-    # 3. Side-by-Side Confusion Matrices (Baseline vs Best Model)
+    
     fig, axes = plt.subplots(1, 2, figsize=(9.5, 4))
     for ax, cm, title in [
         (axes[0], np.array(baseline_cm), "Baseline: Logistic Regression"),
@@ -216,7 +216,7 @@ def save_plots(
     plt.savefig(results_dir / "confusion_matrices.png", dpi=180, bbox_inches="tight")
     plt.close()
 
-    # 4. Permutation Feature Importance (Top Features)
+    
     top_imp = feat_imp_df.head(12).iloc[::-1]
     fig, ax = plt.subplots(figsize=(8.5, 5))
     ax.barh(top_imp["feature"], top_imp["importance_mean"], xerr=top_imp["importance_std"], color="#4C78A8", alpha=0.9)
@@ -235,7 +235,7 @@ def run_experiments(data_path: Path, results_dir: Path, mode: str) -> dict:
     df, data_stats = load_and_clean(data_path)
     X_all = build_feature_table(df)
 
-    # Initial stratification proxy on peak_views quantile, then compute exact threshold on TRAIN ONLY
+    
     strat_proxy = (df["peak_views"] >= df["peak_views"].quantile(config.AMPLIFIED_QUANTILE)).astype(int)
     train_idx, test_idx = train_test_split(
         df.index,
@@ -299,13 +299,13 @@ def run_experiments(data_path: Path, results_dir: Path, mode: str) -> dict:
             ]
         )
 
-        # Out-of-fold CV predictions strictly on training data
+       
         oof_prob = cross_val_predict(
             pipe, X_train_full[cols_used], y_train, cv=cv, method="predict_proba"
         )[:, 1]
         cv_metrics = eval_predictions(y_train, oof_prob, threshold=0.50)
 
-        # Fit on full training split, evaluate once on held-out test set
+        
         pipe.fit(X_train_full[cols_used], y_train)
         test_prob = pipe.predict_proba(X_test_full[cols_used])[:, 1]
         test_metrics = eval_predictions(y_test, test_prob, threshold=0.50)
@@ -334,7 +334,7 @@ def run_experiments(data_path: Path, results_dir: Path, mode: str) -> dict:
             }
         )
 
-    # Select best model by CV ROC AUC and tune its decision threshold strictly on OOF CV predictions
+    
     best_cv_row = max(summary_rows, key=lambda r: r["cv_roc_auc"])
     best_base_name = best_cv_row["model"]
     tuned_thresh = find_best_f1_threshold(y_train, oof_probs_map[best_base_name])
@@ -362,7 +362,7 @@ def run_experiments(data_path: Path, results_dir: Path, mode: str) -> dict:
         results_dir / "model_comparison.csv", index=False
     )
 
-    # Permutation Feature Importance on best base pipeline
+    
     best_pipe, best_cols = fitted_pipelines[best_base_name]
     perm = permutation_importance(
         best_pipe,
@@ -382,7 +382,7 @@ def run_experiments(data_path: Path, results_dir: Path, mode: str) -> dict:
     ).sort_values("importance_mean", ascending=False)
     feat_imp_df.to_csv(results_dir / "feature_importance.csv", index=False)
 
-    # Error analysis on the tuned best model
+    
     best_pred = (test_probs_map[best_base_name] >= tuned_thresh).astype(int)
     err_df = X_test_full.copy()
     err_df["y_true"] = y_test
@@ -409,7 +409,7 @@ def run_experiments(data_path: Path, results_dir: Path, mode: str) -> dict:
         "true_negatives": group_stats(err_df[(err_df["y_true"] == 0) & (err_df["y_pred"] == 0)]),
     }
 
-    # Save plots
+    
     baseline_cm = summary_rows[0]["confusion_matrix"]
     best_cm = tuned_test["confusion_matrix"]
     save_plots(
